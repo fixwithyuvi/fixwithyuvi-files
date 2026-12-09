@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FixWithYuvi Files</title>
+<style>
+:root{--g:#2eaa4a;--gd:#25913f;--tx:#1f2430;--mut:#6b7280;--bd:#e4e7ec;--bg:#fff;--card:#fff;--hd:#141414;--h1:#0f1a13;--h2:#1f3d2a;--soft:#e8f5ec;--inp:#fff;--pw:#fff7e0;--pwt:#7a5a00}
+html[data-theme=blue]{--g:#2563eb;--gd:#1d4ed8;--h1:#0b1630;--h2:#1e3a8a;--soft:#e3ecff}
+html[data-theme=purple]{--g:#7c3aed;--gd:#6d28d9;--h1:#1a0f2e;--h2:#4c1d95;--soft:#efe7ff}
+html[data-theme=orange]{--g:#f97316;--gd:#ea6c0a;--h1:#2a1507;--h2:#9a3412;--soft:#ffeddc}
+html[data-theme=rose]{--g:#e11d48;--gd:#be123c;--h1:#2a0a14;--h2:#881337;--soft:#ffe4ea}
+html[data-theme=dark]{--tx:#eef0fa;--mut:#9aa1bf;--bd:#2c3050;--bg:#0f1220;--card:#1a1e30;--hd:#0a0c16;--h1:#0a0c16;--h2:#1c2140;--soft:#262b48;--inp:#12162a;--pw:#3a3015;--pwt:#ffd76a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--tx);transition:background .3s}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 24px;background:var(--hd);color:#fff;position:sticky;top:0;z-index:5}
+.lg{font-size:21px;font-weight:700}.lg span{color:var(--g)}
+#ab{display:flex;gap:8px;align-items:center}#ab small{color:#9ca3af}
+header button{background:transparent;border:1px solid #3a3a3a;color:#fff}header button.pr{background:var(--g);border-color:var(--g)}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));padding:38px 16px 34px;text-align:center;color:#fff}
+.hero h2{margin:0 0 18px;font-size:32px}
+.sr{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.sr input{max-width:460px;flex:1;min-width:200px}
+.sr button.o{background:transparent;border:2px solid #5b6b60;color:#fff}.sr button.o:hover{background:#ffffff18}
+input,select{padding:11px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--inp);color:var(--tx);font-size:15px;width:100%}
+button{padding:9px 16px;border:0;border-radius:8px;background:var(--g);color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+button:hover{background:var(--gd);transform:translateY(-1px)}
+button.g{background:var(--card);color:var(--tx);border:1px solid var(--bd)}button.g:hover{background:var(--soft)}
+button.r{background:#e5484d}button.r:hover{background:#cf3a3f}
+main{max-width:1200px;margin:0 auto;padding:26px 18px 60px}
+.top{display:flex;gap:10px;align-items:center;margin-bottom:18px;flex-wrap:wrap}.top h2{margin:0;flex:1;font-size:22px;display:flex;gap:8px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin-bottom:22px}
+.c{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;transition:.2s}
+.c:hover{box-shadow:0 8px 24px #0000001a;transform:translateY(-2px)}.c.fo{cursor:pointer}
+.it{background:var(--soft);border-radius:10px;min-width:56px;min-height:56px;padding:8px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.cb{flex:1;min-width:0}.cb b{font-size:15px;display:block;word-break:break-word}.cb small{display:block;margin-top:5px;font-weight:600;font-size:13px}
+.gr{color:var(--g)}.mu{color:var(--mut);font-weight:400!important}
+.ac{display:flex;flex-direction:column;gap:6px;min-width:108px}.ac button{width:100%}
+.ex{width:100%;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px dashed var(--bd);padding-top:12px}.ex button{padding:6px 10px;font-size:13px}
+.pw{background:var(--pw);color:var(--pwt);padding:6px 10px;border-radius:8px;font-family:monospace;font-size:13px;word-break:break-all}
+.nw{background:#e5484d;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:middle}
+.tabs{display:flex;gap:6px;margin-bottom:20px;border-bottom:2px solid var(--bd)}.tb2{background:transparent;color:var(--mut);border-radius:8px 8px 0 0;padding:10px 22px;font-size:15px;border-bottom:3px solid transparent;margin-bottom:-2px}.tb2:hover{background:var(--soft);color:var(--g);transform:none}.tb2.on{color:var(--g);border-bottom-color:var(--g)}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#m{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+#m div{background:var(--card);color:var(--tx);padding:22px;border-radius:14px;width:100%;max-width:400px;max-height:90vh;overflow:auto}
+#m label{display:block;margin:10px 0 4px;font-size:13px;color:var(--mut)}
+#t{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;display:none;z-index:30}
+.th{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.sw{padding:18px 10px;border-radius:10px;color:#fff;font-weight:600;text-align:center;cursor:pointer;border:3px solid transparent;transition:.2s}.sw:hover{transform:scale(1.04)}.sw.on{border-color:var(--tx)}
+@media(max-width:600px){header{padding:10px 14px}.hero h2{font-size:26px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="lg">📁 FixWith<span>Yuvi</span> Files</div><span id="ab"></span></header>
+<section class="hero"><h2 id="hh">Files List</h2><div class="sr"><input id="q" placeholder="Search folder or file name..." oninput="draw()"><button onclick="draw()">🔍 Search</button><button class="o" onclick="$('#q').value='';draw()">Clear</button></div></section>
+<main id="app"></main><div id="m"><div id="mb"></div></div><div id="t"></div>
+<input type="file" id="rf" accept=".json" style="display:none" onchange="restore(this)">
+<script>
+const ICONS=['📁','🛍️','🎬','🎮','📱','💻','🎵','📚','🎨','⚙️','🔧','🌐','🔥','⭐','💼','🏷️'];
+const THEMES=[['','Green','#2eaa4a'],['blue','Blue','#2563eb'],['purple','Purple','#7c3aed'],['orange','Orange','#f97316'],['rose','Rose','#e11d48'],['dark','Dark','#1a1e30']];
+function setTheme(id){document.documentElement.dataset.theme=id;try{localStorage.setItem('fwy_theme',id)}catch(e){}themeMenu()}
+function themeMenu(){const c=document.documentElement.dataset.theme||'';$('#mb').innerHTML='<h3>🎨 Choose theme</h3><div class="th">'+THEMES.map(t=>`<div class="sw${t[0]===c?' on':''}" style="background:${t[2]}" onclick="setTheme('${t[0]}')">${t[1]}</div>`).join('')+'</div><div class="row" style="margin-top:16px"><button class="g" onclick="$(\'#m\').style.display=\'none\'">Close</button></div>';$('#m').style.display='flex'}
+try{document.documentElement.dataset.theme=localStorage.getItem('fwy_theme')||''}catch(e){}
+let tab='files';
+let D={folders:[]},admin=false,role=null,logged=false,path=[];
+const $=s=>document.querySelector(s),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)},ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let KEY=null,META=null;
+async function derive(pw,salt,it){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function encData(){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},KEY,new TextEncoder().encode(JSON.stringify(D))));return JSON.stringify({v:1,it:META.it,salt:b64(META.salt),iv:b64(iv),ct:b64(ct)})}
+async function ghPut(txt){const tk=sessionStorage.getItem('fwy_tk'),repo=localStorage.getItem('fwy_repo');if(!tk||!repo)return false;const u='https://api.github.com/repos/'+repo+'/contents/data.enc.json',h={Authorization:'Bearer '+tk,Accept:'application/vnd.github+json'};try{let sha;const g=await fetch(u,{headers:h});if(g.ok)sha=(await g.json()).sha;const r=await fetch(u,{method:'PUT',headers:h,body:JSON.stringify({message:'update data',content:btoa(txt),sha})});return r.ok}catch(e){return false}}
+async function load(){draw()}
+async function save(){if(!KEY)return toast('Login first');const txt=await encData();if(await ghPut(txt)){toast('Saved to GitHub (live in ~1 min)')}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='data.enc.json';a.click();toast('Downloaded data.enc.json - upload it to GitHub')}draw()}
+function toast(s){const t=$('#t');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',1500)}
+function copy(s){(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).catch(()=>{const a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}).finally?.(()=>0);toast('Copied!')}
+function resize(file){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,128/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/png'))};im.src=fr.result};fr.readAsDataURL(file)})}
+async function getv(f,i){if(f.t!=='icon')return $('#f'+i).value.trim();const file=$('#f'+i+'u').files[0];let icon=$('#f'+i).value;if(file)icon=await resize(file);return{icon,size:$('#f'+i+'s').value}}
+const PIN=[['','No'],['1','Yes - show first']];
+const PX={s:40,m:64,l:96};
+function ic(f,m){const p=PX[f.size||'m']*(m||1);return f.icon&&/^(data:|icons\/)/.test(f.icon)?'<img src="'+f.icon+'" style="width:'+p+'px;height:'+p+'px;object-fit:contain">':'<span style="font-size:'+p*.75+'px;line-height:1">'+esc(f.icon||'📁')+'</span>'}
+function form(title,fields,ok,more){
+ $('#mb').innerHTML='<h3>'+title+'</h3>'+fields.map((f,i)=>'<label>'+f.l+'</label>'+(f.t==='sel'?'<select id="f'+i+'">'+f.o.map(a=>'<option value="'+esc(a[0])+'"'+(a[0]===(f.v||'')?' selected':'')+'>'+esc(a[1])+'</option>').join('')+'</select>':f.t==='icon'?'<select id="f'+i+'">'+(f.v&&/^(data:|icons\/)/.test(String(f.v.icon))?'<option value="">Keep current image</option>':'')+ICONS.map(c=>'<option '+(f.v&&c===f.v.icon?'selected':'')+'>'+c+'</option>').join('')+'</select><label>OR upload your own icon (PNG/JPG - best 128x128, auto-resized)</label><input type="file" id="f'+i+'u" accept="image/*"><label>Icon size</label><select id="f'+i+'s">'+[['s','Small'],['m','Medium'],['l','Large']].map(a=>'<option value="'+a[0]+'"'+(a[0]===((f.v&&f.v.size)||'m')?' selected':'')+'>'+a[1]+'</option>').join('')+'</select>':'<input id="f'+i+'" type="'+(f.t||'text')+'" value="'+esc(f.v||'')+'">')).join('')+'<div class="row" style="margin-top:14px"><button id="ok">Save</button>'+(more?'<button id="ok2" class="g">Save &amp; add another</button>':'')+'<button class="g" onclick="$(\'#m\').style.display=\'none\'">Cancel</button></div>';
+ $('#m').style.display='flex';
+ const go=again=>async()=>{const v=await Promise.all(fields.map(getv));$('#m').style.display='none';await ok(v,again)};
+ $('#ok').onclick=go(false);if(more)$('#ok2').onclick=go(true)}
+function login(){form('Admin Login',[{l:'Password',t:'password'}],async v=>{try{const r=await fetch('data.enc.json?_='+Date.now());const j=await r.json();const salt=ub(j.salt),key=await derive(v[0],salt,j.it);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(j.iv)},key,ub(j.ct));D=JSON.parse(new TextDecoder().decode(pt));KEY=key;META={salt,it:j.it};role='admin';admin=logged=true;tab='files';path=[];draw()}catch(e){toast('Wrong password or data file missing')}})}
+function users(){$('#mb').innerHTML='<h3>⚙ Manage</h3><div class="row" style="margin-top:12px"><button class="g" onclick="backup()">⬇ Backup</button><button class="g" onclick="$(\'#rf\').click()">⬆ Restore</button></div><div class="row" style="margin-top:12px"><button class="g" onclick="chPw()">🔑 Change password</button><button class="g" onclick="ghSet()">🐙 GitHub sync</button></div><div class="row" style="margin-top:14px"><button class="g" onclick="$(\'#m\').style.display=\'none\'">Close</button></div>';$('#m').style.display='flex'}
+function chPw(){form('Change password',[{l:'New password (min 12 characters)',t:'password'},{l:'Repeat password',t:'password'}],async v=>{if(v[0]!==v[1]||v[0].length<12)return toast('Mismatch or too short');const salt=crypto.getRandomValues(new Uint8Array(16));KEY=await derive(v[0],salt,600000);META={salt,it:600000};await save()})}
+function ghSet(){form('GitHub sync (optional)',[{l:'Repo (username/repo)',v:localStorage.getItem('fwy_repo')||''},{l:'Fine-grained token (this tab only)',t:'password'}],v=>{try{localStorage.setItem('fwy_repo',v[0].trim());if(v[1])sessionStorage.setItem('fwy_tk',v[1].trim())}catch(e){}toast('Saved')})}
+function logout(){location.reload()}
+const R=()=>tab==='tools'?(D.tools=D.tools||{folders:[]}):D;
+function setTab(t){tab=t;path=[];$('#q').value='';draw()}
+function node(){let n=R();for(const id of path){const c=(n.folders||[]).find(x=>x.id===id);if(!c){path=[];return R()}c.folders=c.folders||[];c.links=c.links||[];n=c}return n}
+function addFolder(){form('New Folder',[{l:'Folder name'},{l:'Icon',t:'icon'},{l:'Pin to top?',t:'sel',o:PIN}],async v=>{if(!v[0])return;const f={id:uid(),name:v[0],icon:v[1].icon||'📁',size:v[1].size,pin:v[2]?1:0,folders:[],links:[]};node().folders.push(f);path.push(f.id);await save();addLink()})}
+function editFolder(id){const f=node().folders.find(x=>x.id===id);form('Edit Folder',[{l:'Name',v:f.name},{l:'Icon',t:'icon',v:{icon:f.icon,size:f.size}},{l:'Pin to top?',t:'sel',o:PIN,v:f.pin?'1':''}],v=>{f.name=v[0]||f.name;if(v[1].icon)f.icon=v[1].icon;f.size=v[1].size;f.pin=v[2]?1:0;save()})}
+function delFolder(id){if(confirm('Delete folder with everything inside?')){const n=node();n.folders=n.folders.filter(x=>x.id!==id);save()}}
+function addLink(){const n=node();if(!path.length)return toast('Open a folder first');form('Add Link to '+esc(n.name),[{l:'Title'},{l:'Link'},{l:'Password (optional)'},{l:'Description (optional)'},{l:'Email ID (admin only)'},{l:'Email password (admin only)'}],async(v,again)=>{if(!v[0]||!v[1]){toast('Title & link needed');return addLink()}n.links.push({id:uid(),title:v[0],url:v[1],pass:v[2],desc:v[3],email:v[4],epass:v[5],ts:Date.now()});await save();if(again)addLink()},true)}
+function editLink(id){const l=L(id);form('Edit Link',[{l:'Title',v:l.title},{l:'Link',v:l.url},{l:'Password',v:l.pass},{l:'Description',v:l.desc},{l:'Email ID (admin only)',v:l.email},{l:'Email password (admin only)',v:l.epass}],v=>{l.title=v[0]||l.title;l.url=v[1]||l.url;l.pass=v[2];l.desc=v[3];l.email=v[4];l.epass=v[5];save()})}
+function delLink(id){if(confirm('Delete this link?')){const n=node();n.links=n.links.filter(x=>x.id!==id);save()}}
+const flat=(l,pre,skip,o=[])=>{for(const f of l){if(f.id===skip)continue;o.push([f.id,pre+f.name]);flat(f.folders||[],pre+f.name+' › ',skip,o)}return o};
+const findF=(id,l=R().folders)=>{for(const f of l){if(f.id===id)return f;const r=findF(id,f.folders||[]);if(r)return r}};
+function moveLink(id){const l=L(id);form('Move link to folder',[{l:'Folder',t:'sel',o:flat(R().folders,'')}],v=>{const t=findF(v[0]);if(!t)return;const n=node();n.links=n.links.filter(x=>x.id!==id);t.links=t.links||[];t.links.push(l);save()})}
+function moveFolder(id){const f=node().folders.find(x=>x.id===id);form('Move folder to',[{l:'Inside',t:'sel',o:[['','(Top level)']].concat(flat(R().folders,'',id))}],v=>{const t=v[0]?findF(v[0]):R();if(!t)return;t.folders=t.folders||[];const n=node();n.folders=n.folders.filter(x=>x.id!==id);t.folders.push(f);save()})}
+const toDU=async u=>{const b=await(await fetch(u)).blob();return new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)})};
+async function embed(l){for(const f of l){if(/^icons\//.test(f.icon||''))f.icon=await toDU(f.icon);await embed(f.folders||[])}}
+async function backup(){toast('Preparing...');const c=JSON.parse(JSON.stringify(D));await embed(c.folders);if(c.tools)await embed(c.tools.folders||[]);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(c)],{type:'application/json'}));a.download='fixwithyuvi-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click()}
+function restore(el){const fl=el.files[0];if(!fl)return;const fr=new FileReader();fr.onload=async()=>{try{const j=JSON.parse(fr.result);if(!Array.isArray(j.folders))throw 0;if(confirm('Replace ALL current folders and links with this backup?')){D.folders=j.folders;if(j.tools)D.tools=j.tools;path=[];$('#m').style.display='none';await save();toast('Restored')}}catch(e){toast('Bad backup file')}el.value=''};fr.readAsText(fl)}
+const L=id=>node().links.find(x=>x.id===id);
+const deep=(f,q)=>f.name.toLowerCase().includes(q)||(f.links||[]).some(l=>l.title.toLowerCase().includes(q))||(f.folders||[]).some(g=>deep(g,q));
+function draw(){
+ $('#ab').innerHTML=`<button onclick="themeMenu()" title="Theme">🎨</button>`+(role?(admin?`<button onclick="users()">⚙ Manage</button>`:'<small>User</small>')+`<button onclick="logout()">Logout</button>`:`<button class="pr" onclick="login()">🔒 Login</button>`);
+ if(!logged){$('#hh').textContent='🔒 Private';$('#app').innerHTML='<div class="empty">🔒 Admin only. Tap Login to unlock.</div>';return}
+ const q=$('#q').value.toLowerCase(),app=$('#app'),n=node(),here=path.length;
+ const names=[];let t=R();for(const id of path){t=t.folders.find(x=>x.id===id);names.push(t.name)}
+ const fs=(n.folders||[]).filter(f=>!q||deep(f,q)).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)),ls=here?(n.links||[]).filter(l=>!q||l.title.toLowerCase().includes(q)):[];
+ const fc=f=>`<div class="c fo" onclick="path.push('${f.id}');draw()"><div class="it">${ic(f,.7)}</div><div class="cb"><b>${f.pin?'📌 ':''}${esc(f.name)}</b><small class="gr">${(f.folders||[]).length} folders · ${(f.links||[]).length} links</small></div><div class="ac"><button>Open</button></div>${admin?`<div class="ex" onclick="event.stopPropagation()"><button class="g" onclick="moveFolder('${f.id}')">📦 Move</button><button class="g" onclick="editFolder('${f.id}')">✏️ Edit</button><button class="r" onclick="delFolder('${f.id}')">🗑</button></div>`:''}</div>`;
+ const lc=l=>{let x='';
+  if(logged&&l.pass)x+=`<span class="pw">🔑 ${esc(l.pass)}</span><button class="g" onclick="copy(L('${l.id}').pass)">Copy Password</button>`;
+  if(admin&&l.email)x+=`<span class="pw">📧 ${esc(l.email)}</span><button class="g" onclick="copy(L('${l.id}').email)">Copy Email</button>`;
+  if(admin&&l.epass)x+=`<span class="pw">🔑 ${esc(l.epass)}</span><button class="g" onclick="copy(L('${l.id}').epass)">Copy Email Pass</button>`;
+  if(admin)x+=`<button class="g" onclick="moveLink('${l.id}')">📦</button><button class="g" onclick="editLink('${l.id}')">✏️</button><button class="r" onclick="delLink('${l.id}')">🗑</button>`;
+  return `<div class="c"><div class="it">🔗</div><div class="cb"><b>${esc(l.title)}${l.ts&&Date.now()-l.ts<6048e5?'<span class="nw">NEW</span>':''}</b>${l.desc?`<small class="mu">${esc(l.desc)}</small>`:''}</div><div class="ac"><button onclick="window.open(L('${l.id}').url,'_blank','noopener')">↗ Open</button><button class="g" onclick="copy(L('${l.id}').url)">📋 Copy Link</button></div>${x?`<div class="ex">${x}</div>`:''}</div>`};
+ $('#hh').textContent=tab==='tools'?'Tools List':'Files List';
+ let h=(logged?`<div class="tabs"><button class="tb2${tab==='files'?' on':''}" onclick="setTab('files')">📁 Files</button><button class="tb2${tab==='tools'?' on':''}" onclick="setTab('tools')">🛠 Tools</button></div>`:'')+((here||admin)?`<div class="top">${here?`<button class="g" onclick="path.pop();draw()">← Back</button><h2>${ic(n,.45)} ${esc(names.join(' › '))}</h2>`:`<h2>All Folders</h2>`}${admin?`<button class="g" onclick="addFolder()">+ New Folder</button>${here?`<button onclick="addLink()">+ Add Link</button>`:''}`:''}</div>`:'');
+ h+=fs.length?`<div class="grid">${fs.map(fc).join('')}</div>`:'';
+ h+=ls.length?`<div class="grid">${ls.map(lc).join('')}</div>`:'';
+ if(!fs.length&&!ls.length)h+='<div class="empty">Nothing here yet.</div>';
+ app.innerHTML=h}
+load();
+</script></body></html>
